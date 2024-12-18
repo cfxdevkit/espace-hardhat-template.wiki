@@ -61,5 +61,17 @@ If you prefer to work locally, follow these steps after creating a repository us
    - Wait for the environment to build and start.
 
 ---
+## Dependency Installation
+
+Once your environment is set up (either locally or in a Codespace), install the required dependencies by running the following command:  
+```bash
+npm install
+```  
+
+After the installation is complete, you can use the `hh` command to access Hardhat functionalities with ease, including tab autocompletion for faster workflow.  
+
+You're now ready to start developing and deploying smart contracts on Conflux eSpace!  
+
+---
 
 Enjoy creating your project with the **espace-hardhat-template**!
