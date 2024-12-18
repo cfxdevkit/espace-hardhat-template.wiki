@@ -9,7 +9,9 @@ Repository URL: [https://github.com/cfxdevkit/espace-hardhat-template](https://g
 Before using the template locally, ensure you have the following installed on your system:
 1. **Git**: For cloning and managing the repository.  
 2. **VS Code**: For local development.  
-3. **Docker**: Required to run the preconfigured development environment locally.  
+3. **Docker**: Required to run the preconfigured development environment locally.
+
+>Note: Using the template in **Codespace** don't require any prerequisites
 
 ---
 
