@@ -76,4 +76,12 @@ You're now ready to start developing and deploying smart contracts on Conflux eS
 
 ---
 
+## Next Steps  
+  
+You are now ready to start creating your contracts with Hardhat!  
+  
+Visit the [Hardhat Guide](https://github.com/cfxdevkit/espace-hardhat-template/wiki/HardHat-guide) for a quick introduction to Hardhat and a step-by-step guide to deploying your first contract.  
+
+---
+
 Enjoy creating your project with the **espace-hardhat-template**!
