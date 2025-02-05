@@ -187,6 +187,13 @@ LockModule#Lock - 0x5FbDB2315678afecb367f032d93F642f64180aa3
 
 The contract address (e.g., 0x5FbDB2315678afecb367f032d93F642f64180aa3) can be used in your frontend or client applications.
 
+>**Important**: In case of deployer change or redeployment, ignition will detect incongruences in the deploy, to force the redeploy, use the `--reset` flag, be careful with this flag as it will force the redeploy and the initial deploy will be lost:
+
+```bash
+hh ignition deploy ignition/modules/Lock.ts --network confluxESpaceLocal --reset
+```
+
+
 To deploy to other networks like testnet (confluxESpaceTestnet) or mainnet (confluxESpace), follow the same steps, ensuring you have sufficient funds:
 
 
