@@ -98,13 +98,15 @@ Add a new wallet with:
 devkit wallet add
 ```
 
-This launches an interactive interface for generating or entering a mnemonic passphrase. After creating a wallet, activate it with:
+This launches an interactive interface for generating or entering a mnemonic passphrase. After creating a wallet, activate it following the instructions on the screen.
+
+The wallet configuration is persistent, so this step is only required when adding or changing wallets.
+
+To select a different wallet, run:
 
 ```bash
 devkit wallet select
 ```
-
-The wallet configuration is persistent, so this step is only required when adding or changing wallets.
 
 For more wallet commands, run:
 
@@ -112,6 +114,12 @@ For more wallet commands, run:
 devkit wallet -h
 ```
 Or refer to the [Devkit CLI Wiki](https://github.com/cfxdevkit/deno-cli/wiki).
+
+>**Important**: After changing the wallet using `devkit wallet select`, you need to update the Hardhat environment variables to use the new mnemonic. Run the following command:
+>```bash
+>hardhat-var-update
+>```
+>This updates the `HARDHAT_VAR_DEPLOYER_MNEMONIC` environment variable with the currently selected wallet's mnemonic. Without running this command, you would need to open a new terminal for the changes to take effect.
 
 ---
 
@@ -186,6 +194,40 @@ To deploy to other networks like testnet (confluxESpaceTestnet) or mainnet (conf
 hh balance --network confluxESpaceTestnet
 ```
 
+### 5. Testing Contract ABI and Interactions
+After deploying your contract, you can test its ABI and interact with its methods using the `test-abi` task. This task allows you to:
+- View all available methods in the contract
+- See method signatures and their mutability
+- Automatically call view methods to check current values
+
+Use the following command syntax:
+
+```bash
+hh test-abi --artifact NAME --address 0xADDRESS --network NETWORK
+```
+
+Where:
+- `NAME`: The name of your contract artifact (e.g., "Lock")
+- `0xADDRESS`: The deployed contract address
+- `NETWORK`: The network where the contract is deployed (e.g., confluxESpaceLocal, confluxESpaceTestnet)
+
+Example usage:
+```bash
+hh test-abi --artifact Lock --address 0x5FbDB2315678afecb367f032d93F642f64180aa3 --network confluxESpaceLocal
+```
+
+This will display:
+- All available methods in the contract
+- Input and output types for each method
+- Method mutability (view, pure, payable, etc.)
+- Current values for view methods (automatically called)
+
+This task is particularly useful for:
+- Verifying contract deployment
+- Debugging contract interactions
+- Checking current contract state
+- Understanding available contract functionality
+
 ----
 
-With these steps, you’re now ready to test and deploy smart contracts on Conflux ESpace!
+With these steps, you're now ready to test and deploy smart contracts on Conflux ESpace!
